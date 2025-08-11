@@ -1,0 +1,174 @@
+#:kivy 1.11.1
+
+<MainWidget>:
+    orientation: 'vertical'
+    canvas:
+        Color:
+            rgb: 0.2,0.2,0.2
+        Rectangle:
+            size: self.size
+    BoxLayout:
+        orientation: 'horizontal'
+        size_hint: (1,0.1)
+        spacing: 20
+        Label:
+            text: "SUPERVISORIO SISTEMA HIDRAULICO"
+            size_hint_x: None
+            bold: True
+            width: 350
+            halign: 'center'
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_x: None
+            width: 380
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_x: None
+            width: 140
+            Button:
+                text: "MODBUS"
+                on_release: root._modbusPopup.open()
+            Button:
+                text: "Scan Time"
+                on_release: root._scanPopup.open()
+        Image:
+            id: img_con
+            size_hint_x: None
+            width: 50
+            halign: 'center'
+            source: 'imgs/desconectado.png'
+    FloatLayout:
+        canvas:
+            Color:
+                rgb: 1,1,1
+            Rectangle:
+                size: self.size
+        Label:
+            id: lb_vazao
+            size_hint: (None, None)
+            size: (40,112)
+            pos_hint: {'x':0.073, 'y':0.712}
+            canvas:
+                Color:
+                    rgb: 0.18, 0.61, 0.79
+                Rectangle:
+                    size: self.size
+                    pos: (self.pos[0]+self.width*1.5,self.pos[1])
+        Label:
+            id: lb_pressao
+            size_hint: (None, None)
+            size: (40,112)
+            pos_hint: {'x':0.073, 'y':0.364}
+            canvas:
+                Color:
+                    rgb: 0.18, 0.61, 0.79
+                Rectangle:
+                    size: self.size
+                    pos: (self.pos[0]+self.width*1.5,self.pos[1])
+        Label:
+            id: lb_tq1
+            size_hint: (None, None)
+            size: (45,112)
+            pos_hint: {'x':0.593, 'y':0.6666}
+            canvas:
+                Color:
+                    rgb: 0.00, 1.00, 0.91
+                Rectangle:
+                    size: self.size
+                    pos: (self.pos[0]+self.width*1.5,self.pos[1])
+        Label:
+            id: lb_tq2
+            size_hint: (None, None)
+            size: (45,112)
+            pos_hint: {'x':0.593, 'y':0.1125}
+            canvas:
+                Color:
+                    rgb: 0.00, 1.00, 0.91
+                Rectangle:
+                    size: self.size
+                    pos: (self.pos[0]+self.width*1.5,self.pos[1])
+        Image:
+            id: img_bg
+            source: 'imgs/supervisorio.png'
+        Label:
+            id: vazao
+            text: "-.-"
+            font_size: 20
+            bold: True
+            halign: 'center'
+            pos_hint: {'x': -0.349, 'y': 0.185}
+            color: 0,0,0,1
+        Label:
+            id: pressao
+            text: "-.-"
+            font_size: 20
+            bold: True
+            halign: 'center'
+            pos_hint: {'x': -0.349, 'y': -0.16}
+            color: 0,0,0,1
+        Label:
+            id: volume_tq1
+            text: "-.-"
+            font_size: 30
+            bold: True
+            halign: 'center'
+            pos_hint: {'x': 0.31, 'y': 0.285}
+            color: 0,0,0,1
+        Label:
+            id: volume_tq2
+            text: "-.-"
+            font_size: 30
+            bold: True
+            halign: 'center'
+            pos_hint: {'x': 0.31, 'y': -0.275}
+            color: 0,0,0,1
+        Button:
+            pos_hint: {'x': 0.325, 'y': 0.22}
+            size_hint: None, None
+            width: 21
+            height: 21
+            background_normal: 'imgs/botao.png'
+            background_down: 'imgs/botao_press.png'
+            on_release: root._motorPopup.open()
+        Button:
+            pos_hint: {'x': 0.277, 'y': 0.147}
+            size_hint: None, None
+            width: 72
+            height: 21
+            background_color: 1, 1, 1, 0
+            on_release: motor_status.text = "LIGADO"; img_bg.source = 'imgs\supervisorio_ON.png'
+        Button:
+            pos_hint: {'x': 0.203, 'y': 0.147}
+            size_hint: None, None
+            width: 72
+            height: 21
+            background_color: 1, 1, 1, 0
+            on_release: motor_status.text = "LIGADO"; img_bg.source = 'imgs\supervisorio_ON.png'
+        Button:
+            pos_hint: {'x': 0.129, 'y': 0.147}
+            size_hint: None, None
+            width: 72
+            height: 21
+            background_color: 1, 1, 1, 0
+            on_release: motor_status.text = "LIGADO"; img_bg.source = 'imgs\supervisorio_ON.png'
+        Button:
+            pos_hint: {'x': 0.129, 'y': 0.112}
+            size_hint: None, None
+            width: 220
+            height: 21
+            background_color: 1, 1, 1, 0
+            on_release: motor_status.text = "DESLIGADO"; img_bg.source = 'imgs\supervisorio.png'
+        TextInput:
+            pos_hint: {'x': 0.203, 'y': 0.071}
+            size_hint: None, None
+            width: 220
+            height: 31
+            font_size: 14
+            background_color: 1, 1, 1, 0
+        Label:
+            id: motor_status
+            pos_hint: {'x': -0.25, 'y': -0.305}
+            font_size: 14
+            text: "DESLIGADO"
+            halign: 'center'
+            color: (0.2,0.2,0.2,1)

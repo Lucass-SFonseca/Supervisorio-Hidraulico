@@ -1,0 +1,304 @@
+#:kivy 1.11.1
+
+<ModbusPopup>:
+    title: "CONFIGURAÇÕES MODBUS"
+    size_hint_y: None
+    size_hint_x: 0.4
+    height: 215
+    BoxLayout:
+        id: layout
+        orientation: 'vertical'
+        GridLayout:
+            cols: 2
+            rows: 2
+            Label:
+                text: "IP"
+                font_size: 18
+            TextInput:
+                id: txt_ip
+                text: "127.0.0.1"
+                font_size: 18
+                halign: 'center'
+                valign: 'middle'
+            Label:
+                text: "Porta"
+                font_size: 18
+            TextInput:
+                id: txt_porta
+                text: "502"
+                font_size: 18
+                halign: 'center'
+                valign: 'middle'
+        BoxLayout:
+            orientation: 'horizontal'
+            Button:
+                size_hint_y: None
+                height: 40
+                text: "Conectar"
+                on_release:
+                    app.root.startDataRead(txt_ip.text, int(txt_porta.text))
+            Button:
+                size_hint_y: None
+                height: 40
+                text: "Fechar"
+                on_release:
+                    root.dismiss()
+        Label:
+            id: info_label
+            text: ""
+            font_size: 14
+            color: 1,0,0,1
+            size_hint_y: None
+            height: 20
+
+<ScanPopup>:
+    title: "CONFIGURAÇÕES SCAN TIME"
+    size_hint_y: None
+    size_hint_x: 0.4
+    height: 165
+    BoxLayout:
+        id: layout
+        orientation: 'vertical'
+        spacing: 10
+        BoxLayout:
+            orientation: 'horizontal'
+            Label:
+                text: "ScanTime [ms]"
+                font_size: 18
+            TextInput:
+                id: txt_st
+                font_size: 18
+                halign: 'center'
+                valign: 'middle'
+        BoxLayout:
+            orientation: 'horizontal'
+            Button:
+                size_hint_y: None
+                height: 40
+                text: "Configurar"
+                on_release:
+                    app.root._scan_time = int(txt_st.text)
+            Button:
+                size_hint_y: None
+                height: 40
+                text: "Fechar"
+                on_release:
+                    root.dismiss()
+
+<MotorPopup>:
+    title: "LEITURA DE DADOS DO MOTOR"
+    BoxLayout:
+        orientation: 'vertical'
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint: (1,0.1)
+            canvas.before:
+                Color:
+                    rgb: 0.9,0.9,0.9
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            TempLabel:
+                bold: True
+                text: "Rotação:"
+            TempLabel:
+                id: rot_motor
+            TempLabel:
+                bold: True
+                text: "Torque:"
+            TempLabel:
+                id: torque_motor
+
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint: (1,0.01)
+
+        GridLayout:
+            rows: 3
+            cols: 2
+            spacing: 5
+            GridLayout:
+                canvas.before:
+                    Color:
+                        rgb: 0.9,0.9,0.9
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                rows: 5
+                cols: 2
+                TempLabel:
+                    text: "Temperatura (ºC)"
+                    bold: True
+                BoxLayout:
+                TempLabel:
+                    text: "Enrolamento R"
+                TempLabel:
+                    id: temp_enrolamento_R_motor
+                TempLabel:
+                    text: "Enrolamento S"
+                TempLabel:
+                    id: temp_enrolamento_S_motor
+                TempLabel:
+                    text: "Enrolamento T"
+                TempLabel:
+                    id: temp_enrolamento_T_motor
+                TempLabel:
+                    text: "Carcaça"
+                TempLabel:
+                    id: temperatura_carcaca
+
+            GridLayout:
+                canvas.before:
+                    Color:
+                        rgb: 0.9,0.9,0.9
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                rows: 5
+                cols: 2
+                TempLabel:
+                    text: "Potencia Aparente (VA)"
+                    bold: True
+                BoxLayout:
+                TempLabel:
+                    text: "Enrolamento R"
+                TempLabel:
+                    id: potencia_aparente_r
+                TempLabel:
+                    text: "Enrolamento S"
+                TempLabel:
+                    id: potencia_aparente_s
+                TempLabel:
+                    text: "Enrolamento T"
+                TempLabel:
+                    id: potencia_aparente_t
+                TempLabel:
+                    text: "Total"
+                TempLabel:
+                    id: potencia_aparente_total
+
+            GridLayout:
+                canvas.before:
+                    Color:
+                        rgb: 0.9,0.9,0.9
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                rows: 5
+                cols: 2
+                TempLabel:
+                    text: "Corrente (A)"
+                    bold: True
+                BoxLayout:
+                TempLabel:
+                    text: "Enrolamento R"
+                TempLabel:
+                    id: corrente_R
+                TempLabel:
+                    text: "Enrolamento S"
+                TempLabel:
+                    id: corrente_S
+                TempLabel:
+                    text: "Enrolamento T"
+                TempLabel:
+                    id: corrente_T
+                TempLabel:
+                    text: "Média"
+                TempLabel:
+                    id: corrente_media
+
+            GridLayout:
+                canvas.before:
+                    Color:
+                        rgb: 0.9,0.9,0.9
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                rows: 5
+                cols: 2
+                TempLabel:
+                    text: "Potencia Reativa (VAr)"
+                    bold: True
+                BoxLayout:
+                TempLabel:
+                    text: "Enrolamento R"
+                TempLabel:
+                    id: potencia_reativa_r
+                TempLabel:
+                    text: "Enrolamento S"
+                TempLabel:
+                    id: potencia_reativa_s
+                TempLabel:
+                    text: "Enrolamento T"
+                TempLabel:
+                    id: potencia_reativa_t
+                TempLabel:
+                    text: "Total"
+                TempLabel:
+                    id: potencia_reativa_total
+
+            GridLayout:
+                canvas.before:
+                    Color:
+                        rgb: 0.9,0.9,0.9
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                rows: 5
+                cols: 2
+                TempLabel:
+                    text: "Tensão (V)"
+                    bold: True
+                BoxLayout:
+                TempLabel:
+                    text: "RS"
+                TempLabel:
+                    id: tensao_RS
+                TempLabel:
+                    text: "ST"
+                TempLabel:
+                    id: tensao_ST
+                TempLabel:
+                    text: "TR"
+                TempLabel:
+                    id: tensao_TR
+                TempLabel:
+                    text: ""
+                TempLabel:
+                    text: ""
+
+            GridLayout:
+                canvas.before:
+                    Color:
+                        rgb: 0.9,0.9,0.9
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+                rows: 5
+                cols: 2
+                TempLabel:
+                    text: "Potencia Ativa (w)"
+                    bold: True
+                BoxLayout:
+                TempLabel:
+                    text: "Enrolamento R"
+                TempLabel:
+                    id: potencia_ativa_r
+                TempLabel:
+                    text: "Enrolamento S"
+                TempLabel:
+                    id: potencia_ativa_s
+                TempLabel:
+                    text: "Enrolamento T"
+                TempLabel:
+                    id: potencia_ativa_t
+                TempLabel:
+                    text: "Total"
+                TempLabel:
+                    id: potencia_ativa_total
+
+<TempLabel@Label>:
+    text: "-.-"
+    halign: 'center'
+    color: (0.1,0.1,0.1,1)
+    font_size: 16
